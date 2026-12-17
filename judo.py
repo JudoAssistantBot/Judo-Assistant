@@ -241,7 +241,7 @@ def main():
         MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message)
     )
     print("ربات روشن شد!")
-    app.run_polling()
+    app.run_webhook(listen="0.0.0.0", port=int(os.environ.get("PORT", "10000")), url_path="telegram", webhook_url=os.environ["RENDER_EXTERNAL_URL"] + "/telegram")
 
 
 if __name__ == "__main__":
