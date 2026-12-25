@@ -149,7 +149,7 @@ technique_categories = {
 
 }
 
-}
+
 
 technique_details = {}
 
