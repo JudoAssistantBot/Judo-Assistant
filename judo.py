@@ -166,7 +166,6 @@ for category, techniques in technique_categories.items():
         }
 
 level_names = {
-level_names = {
     "🟢 مبتدی": "مبتدی",
     "🟡 متوسط": "متوسط",
     "🔴 حرفه‌ای": "حرفه‌ای"
