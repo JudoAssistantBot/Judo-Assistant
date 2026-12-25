@@ -218,6 +218,18 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 resize_keyboard=True
             )
         )
+elif text in technique_categories:
+        context.user_data["selected_category"] = text
+
+        await update.message.reply_text(
+            f"🥋 {text}\n\n"
+            "یکی از فنون زیر رو انتخاب کن:",
+            reply_markup=ReplyKeyboardMarkup(
+                [[technique] for technique in technique_categories[text]]
+                + [["🔙 بازگشت به دسته‌بندی‌ها"]],
+                resize_keyboard=True
+            )
+        )
 
     elif text == "اوچی‌ماتا":
         await update.message.reply_text(
