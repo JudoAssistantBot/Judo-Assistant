@@ -148,7 +148,7 @@ technique_categories = {
     ]
 
 }
-]
+
 
 level_names = {
     "🟢 مبتدی": "مبتدی",
