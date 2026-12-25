@@ -255,18 +255,16 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
             )
         )
 
-    elif any(
-        text == technique
-        for techniques in technique_categories.values()
-        for technique in techniques
-    ):
+    elif text in technique_details:
+        details = technique_details[text]
+
         await update.message.reply_text(
             f"🥋 {text}\n\n"
-            "این فن یکی از فنون ثبت‌شده در دسته‌بندی جودو است.\n"
-            f"دسته انتخابی: {context.user_data.get('selected_category', 'نامشخص')}\n\n"
-            "برای شناخت و تمرین صحیح این فن، از توضیحات مربی و "
-            "آموزش حضوری زیر نظر او استفاده کن."
+            f"📚 دسته‌بندی: {details['category']}\n\n"
+            f"📝 توضیحات:\n{details['description']}\n\n"
+            f"{details['safety']}"
         )
+
 
 
     elif text == "🎖 اطلاعات کمربندها":
