@@ -149,7 +149,23 @@ technique_categories = {
 
 }
 
+}
 
+technique_details = {}
+
+for category, techniques in technique_categories.items():
+    for technique in techniques:
+        technique_details[technique] = {
+            "category": category,
+            "description": (
+                f"{technique} یکی از فنون ثبت‌شده در جودو است."
+            ),
+            "safety": (
+                "⚠️ آموزش عملی این فن باید زیر نظر مربی و به‌صورت حضوری انجام شود."
+            )
+        }
+
+level_names = {
 level_names = {
     "🟢 مبتدی": "مبتدی",
     "🟡 متوسط": "متوسط",
