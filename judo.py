@@ -439,14 +439,18 @@ category_notes = {
 for category, techniques in technique_categories.items():
     for technique in techniques:
 
-        if technique in hand_notes:
-            note = hand_notes[technique]
-        else:
-            note = category_notes.get(category, {
-                "description": "این فن یکی از موضوعات آموزشی جودو است.",
-                "application": "برای شناخت بهتر فنون جودو مطالعه می‌شود.",
-                "focus": "شناخت اصول فنی و ایمنی."
-            })
+
+if technique in hand_notes:
+    note = hand_notes[technique]
+elif technique in foot_notes:
+    note = foot_notes[technique]
+else:
+    note = category_notes.get(category, {
+        "description": "این فن یکی از موضوعات آموزشی جودو است.",
+        "application": "برای شناخت بهتر فنون جودو مطالعه می‌شود.",
+        "focus": "شناخت اصول فنی و ایمنی."
+    })
+
 
         technique_details[technique] = {
             "category": category,
