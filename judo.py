@@ -396,15 +396,22 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
             )
         )
 
-    elif text in technique_details:
-        details = technique_details[text]
 
-        await update.message.reply_text(
-            f"🥋 {text}\n\n"
-            f"📚 دسته‌بندی: {details['category']}\n\n"
-            f"📝 توضیحات:\n{details['description']}\n\n"
-            f"{details['safety']}"
-        )
+elif text in technique_details:
+    details = technique_details[text]
+
+    await update.message.reply_text(
+        f"🥋 {text}\n\n"
+        f"📚 دسته‌بندی: {details['category']}\n\n"
+        f"📝 معرفی فن:\n"
+        f"{details['description']}\n\n"
+        f"🎯 کاربرد ورزشی:\n"
+        f"{details['application']}\n\n"
+        f"💡 نکات آموزشی:\n"
+        f"{details['focus']}\n\n"
+        f"{details['safety']}"
+    )
+
 
 
 
